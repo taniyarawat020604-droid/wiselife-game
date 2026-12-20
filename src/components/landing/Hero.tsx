@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Timer } from "lucide-react";
 import { Button } from "@/components/shared/Button";
 import { BlobShape, LeafShape } from "@/components/shared/Botanical";
-import { PoseIllustration } from "@/components/shared/PoseIllustration";
+import { PosePhoto } from "@/components/shared/PosePhoto";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -102,13 +102,13 @@ export function Hero() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto aspect-[4/5] w-full max-w-md"
         >
-          <div className="absolute inset-0 rounded-[3rem] bg-gradient-to-br from-sage/40 via-beige to-sage-light/30" />
-          <div className="absolute inset-0 rounded-[3rem] border border-forest/10" />
-          <PoseIllustration
+          <PosePhoto
             poseId="tree"
-            stroke="#294B38"
-            className="absolute inset-0 m-auto h-3/4 w-3/4 drop-shadow-sm"
+            priority
+            sizes="(min-width: 640px) 448px, 90vw"
+            className="absolute inset-0 rounded-[3rem]"
           />
+          <div className="absolute inset-0 rounded-[3rem] border border-forest/10" />
           <LeafShape className="absolute -right-6 top-10 w-10 rotate-45 opacity-80" color="#77866A" />
           <LeafShape className="absolute -left-5 bottom-16 w-8 -rotate-12 opacity-70" color="#A8B99A" />
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-2xl bg-white/85 backdrop-blur px-5 py-3 text-center shadow-sm">

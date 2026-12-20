@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle2, Circle } from "lucide-react";
 import type { PoseAttemptResult } from "@/types/game";
-import { PoseIllustration } from "@/components/shared/PoseIllustration";
+import { PosePhoto } from "@/components/shared/PosePhoto";
 
 export function PoseBreakdown({ poses, bestPoseId }: { poses: PoseAttemptResult[]; bestPoseId: string | null }) {
   return (
@@ -18,7 +18,7 @@ export function PoseBreakdown({ poses, bestPoseId }: { poses: PoseAttemptResult[
             transition={{ delay: i * 0.07 }}
             className="flex items-center gap-4 py-3.5"
           >
-            <PoseIllustration poseId={p.poseId} stroke="#77866A" className="h-10 w-10 shrink-0" />
+            <PosePhoto poseId={p.poseId} sizes="40px" className="relative h-10 w-10 shrink-0 rounded-full" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-forest-dark truncate">
                 {p.poseName}

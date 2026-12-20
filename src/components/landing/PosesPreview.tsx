@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { YOGA_POSES } from "@/data/yogaPoses";
-import { PoseIllustration } from "@/components/shared/PoseIllustration";
+import { PosePhoto } from "@/components/shared/PosePhoto";
 import { Divider } from "@/components/shared/Botanical";
 
 export function PosesPreview() {
@@ -31,15 +31,13 @@ export function PosesPreview() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.55, delay: i * 0.08 }}
-              className="group rounded-3xl bg-white/70 border border-forest/10 p-5 sm:p-6 text-center hover:bg-white hover:shadow-[0_18px_40px_-20px_rgba(41,75,56,0.35)] transition-all duration-300"
+              className="group rounded-3xl bg-white/70 border border-forest/10 p-3 sm:p-4 text-center overflow-hidden hover:bg-white hover:shadow-[0_18px_40px_-20px_rgba(41,75,56,0.35)] transition-all duration-300"
             >
-              <div className="mx-auto mb-3 flex h-24 w-full items-center justify-center">
-                <PoseIllustration
-                  poseId={pose.id}
-                  stroke="#294B38"
-                  className="h-full w-auto group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
+              <PosePhoto
+                poseId={pose.id}
+                sizes="(min-width: 1024px) 220px, 40vw"
+                className="relative mx-auto mb-3 rounded-2xl aspect-[3/4] w-full group-hover:scale-105 transition-transform duration-300"
+              />
               <p className="font-serif text-base text-forest-dark">{pose.name}</p>
               <p className="text-[11px] tracking-wide text-olive uppercase mt-0.5">
                 {pose.sanskritName}

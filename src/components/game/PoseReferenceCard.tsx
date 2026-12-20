@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import type { YogaPoseConfig } from "@/types/pose";
-import { PoseIllustration } from "@/components/shared/PoseIllustration";
+import { PosePhoto } from "@/components/shared/PosePhoto";
 
 export function PoseReferenceCard({ pose }: { pose: YogaPoseConfig }) {
   return (
@@ -16,9 +16,11 @@ export function PoseReferenceCard({ pose }: { pose: YogaPoseConfig }) {
           transition={{ duration: 0.35 }}
           className="flex flex-col flex-1"
         >
-          <div className="flex items-center justify-center rounded-2xl bg-cream/80 py-6 mb-6">
-            <PoseIllustration poseId={pose.id} stroke="#294B38" className="h-40 sm:h-48 w-auto" />
-          </div>
+          <PosePhoto
+            poseId={pose.id}
+            priority
+            className="relative rounded-2xl mb-6 aspect-[4/5] w-full"
+          />
 
           <h2 className="font-serif text-2xl sm:text-3xl text-forest-dark">{pose.name}</h2>
           <p className="text-xs tracking-[0.2em] text-olive uppercase mt-1 mb-4">{pose.sanskritName}</p>

@@ -39,15 +39,15 @@ const mountainChecks: PoseCheck[] = [
     const avg = (kneeAngle(lm, "left") + kneeAngle(lm, "right")) / 2;
     return { score: scoreAgainstTarget(avg, 176, 14), feedback: "Straighten both knees" };
   }),
-  check("armsStraight", "angle", 0.7, "Arms relaxed", (lm) => {
+  check("armsStraight", "angle", 0.7, "Arms raised", (lm) => {
     const l = angleAt(lm, LM.leftShoulder, LM.leftElbow, LM.leftWrist);
     const r = angleAt(lm, LM.rightShoulder, LM.rightElbow, LM.rightWrist);
-    return { score: scoreAgainstTarget((l + r) / 2, 172, 20), feedback: "Relax your arms straight by your sides" };
+    return { score: scoreAgainstTarget((l + r) / 2, 172, 20), feedback: "Straighten your arms overhead" };
   }),
-  check("armsByBody", "alignment", 0.8, "Arms by sides", (lm) => {
+  check("armsOverhead", "alignment", 0.8, "Arms overhead", (lm) => {
     const l = angleAt(lm, LM.leftElbow, LM.leftShoulder, LM.leftHip);
     const r = angleAt(lm, LM.rightElbow, LM.rightShoulder, LM.rightHip);
-    return { score: scoreAgainstTarget((l + r) / 2, 8, 16), feedback: "Bring your arms in close beside your body" };
+    return { score: scoreAgainstTarget((l + r) / 2, 172, 20), feedback: "Reach both arms straight up overhead" };
   }),
   check("shouldersLevel", "alignment", 0.6, "Shoulders level", (lm) => {
     const diff = Math.abs(lm[LM.leftShoulder].y - lm[LM.rightShoulder].y);
@@ -154,22 +154,21 @@ const goddessChecks: PoseCheck[] = [
     const r = Math.abs(angleFromVertical(lm, LM.rightHip, LM.rightShoulder));
     return { score: scoreAgainstTarget((l + r) / 2, 0, 14), feedback: "Keep your chest lifted and spine tall" };
   }),
-  check("cactusArms", "angle", 0.9, "Elbows at 90 degrees", (lm) => {
+  check("armsOverhead", "angle", 0.9, "Arms straight overhead", (lm) => {
     const l = angleAt(lm, LM.leftShoulder, LM.leftElbow, LM.leftWrist);
     const r = angleAt(lm, LM.rightShoulder, LM.rightElbow, LM.rightWrist);
-    return { score: scoreAgainstTarget((l + r) / 2, 90, 28), feedback: "Bend your elbows to about 90 degrees" };
+    return { score: scoreAgainstTarget((l + r) / 2, 170, 22), feedback: "Straighten your arms overhead" };
   }),
-  check("elbowsHeight", "alignment", 0.7, "Elbows at shoulder height", (lm) => {
+  check("handsTogether", "alignment", 0.7, "Palms together overhead", (lm) => {
+    const shoulderWidth = distance(lm, LM.leftShoulder, LM.rightShoulder) || 0.2;
+    const wristGap = distance(lm, LM.leftWrist, LM.rightWrist);
+    return { score: scoreAtMost(wristGap / shoulderWidth, 0.5, 0.9), feedback: "Press your palms together above your head" };
+  }),
+  check("armsRaised", "alignment", 0.6, "Hands above head", (lm) => {
+    const wristMidY = midY(lm, LM.leftWrist, LM.rightWrist);
+    const shoulderMidY = midY(lm, LM.leftShoulder, LM.rightShoulder);
     const scale = distance(lm, LM.leftShoulder, LM.leftHip) || 0.25;
-    const l = Math.abs(lm[LM.leftElbow].y - lm[LM.leftShoulder].y);
-    const r = Math.abs(lm[LM.rightElbow].y - lm[LM.rightShoulder].y);
-    return { score: scoreAtMost((l + r) / 2 / scale, 0.3, 0.6), feedback: "Raise your elbows to shoulder height" };
-  }),
-  check("forearmsUp", "alignment", 0.6, "Forearms raised", (lm) => {
-    const l = lm[LM.leftWrist].y - lm[LM.leftElbow].y;
-    const r = lm[LM.rightWrist].y - lm[LM.rightElbow].y;
-    const scale = distance(lm, LM.leftElbow, LM.leftWrist) || 0.15;
-    return { score: scoreAtMost((l + r) / 2 / scale, 0.1, 0.8), feedback: "Point your fingertips up toward the sky" };
+    return { score: scoreAtMost((wristMidY - shoulderMidY) / scale, -0.2, 0.6), feedback: "Reach your hands up above your head" };
   }),
 ];
 
@@ -219,10 +218,10 @@ export const YOGA_POSES: YogaPoseConfig[] = [
     emoji: "🧍",
     description: "The foundation of every standing pose — rooted, tall, and still.",
     instructions: [
-      "Stand with feet hip-width apart",
+      "Stand with feet together, grounded and tall",
       "Lengthen your spine straight up",
-      "Let your arms rest gently by your sides",
-      "Relax your shoulders down and back",
+      "Reach both arms straight overhead",
+      "Keep your gaze lifted, shoulders relaxed",
     ],
     holdDurationMs: 2000,
     accuracyThreshold: 0.72,
@@ -269,7 +268,7 @@ export const YOGA_POSES: YogaPoseConfig[] = [
     instructions: [
       "Step your feet wide, toes turned out",
       "Bend both knees into a squat",
-      "Raise your elbows to shoulder height, forearms up",
+      "Press your palms together straight overhead",
       "Keep your chest lifted",
     ],
     holdDurationMs: 2000,
